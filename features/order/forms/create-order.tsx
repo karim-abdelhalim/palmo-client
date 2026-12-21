@@ -5,7 +5,7 @@ import { InputType } from "@/components/form/custom-input";
 import { CreateOrderDto, CreateOrderSchema } from "../order.validation";
 import { createOrder } from "../order.service";
 import { useRouter } from "next/navigation";
-import { onSuccessOrder } from "@/app/admin/dashboard/orders/page";
+import { onSuccessOrder } from "../orders.helpers";
 
 interface CreateOrderFormProps {
   identifierCustomer?: string;

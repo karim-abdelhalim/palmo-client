@@ -34,10 +34,10 @@ import {
 } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
-import { onSuccessOrder } from "../page";
 import CustomPopover from "@/components/custom-popover";
 import CustomTable, { CustomTableProps } from "@/components/table/custom-table";
 import DisplayOrderItemServices from "../components/display-order-item-services";
+import { onSuccessOrder } from "@/features/order/orders.helpers";
 
 export default function OrderDetails() {
   const { orderId } = useParams<{ orderId: string }>();

@@ -23,8 +23,8 @@ import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import CreateOrderItems from "../../orders/components/create-order-items";
 import UpdateOrderStatusForm from "@/features/order/forms/update-order-status";
-import { onSuccessOrder } from "../../orders/page";
 import { useDialogStore } from "@/store/dialog-store";
+import { onSuccessOrder } from "@/features/order/orders.helpers";
 
 export default function CustomerDetails() {
   const { customerId } = useParams<{ customerId: string }>();

@@ -20,23 +20,13 @@ import {
   type Order as OrderType,
 } from "@/features/order/order.types";
 import { useDialogStore } from "@/store/dialog-store";
-import { queryClient } from "@/lib/query-client";
 import { useRouter } from "next/navigation";
 import { GetAllOrderDto } from "@/features/order/order.validation";
 import CustomPopover from "@/components/custom-popover";
 import { Badge } from "@/components/ui/badge";
 import CreateOrderItems from "./components/create-order-items";
 import UpdateOrderStatusForm from "@/features/order/forms/update-order-status";
-
-export const onSuccessOrder = async () => {
-  await Promise.all([
-    queryClient.refetchQueries({ queryKey: ["dashboard"] }),
-    queryClient.refetchQueries({ queryKey: ["orders"] }),
-    queryClient.refetchQueries({ queryKey: ["customers"] }),
-    queryClient.refetchQueries({ queryKey: ["catalogs"] }),
-    queryClient.refetchQueries({ queryKey: ["products"] }),
-  ]);
-};
+import { onSuccessOrder } from "@/features/order/orders.helpers";
 
 export default function OrderPage() {
   const [search, setSearch] = useState("");
